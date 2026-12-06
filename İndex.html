@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أساسيات استضافة الويب وأسماء النطاقات</title>
+  <style>
+    /* تنسيق الصفحة العام والخلفية والخط */
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: aliceblue;
+      color: black;
+      line-height: 1.8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* صندوق المحتوى الرئيسي */
+    .main-box {
+      max-width: 880px;
+      margin: auto;
+      background-color: white;
+      padding: 28px;
+      border: 1px solid lightgray;
+      border-radius: 8px;
+    }
+
+    /* الترويسة والعنوان الرئيسي */
+    header {
+      background-color: navy;
+      color: white;
+      padding: 20px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: gold;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    header p {
+      color: lightblue;
+      margin: 4px 0;
+      font-size: 15px;
+    }
+
+    /* جزء زر الترحيب بالجافا سكريبت */
+    .welcome-area {
+      background-color: honeydew;
+      border: 1px solid mediumseagreen;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    button {
+      background-color: royalblue;
+      color: white;
+      border: none;
+      padding: 9px 20px;
+      font-size: 15px;
+      font-family: Tahoma, Arial, sans-serif;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: darkblue;
+    }
+
+    #اهلا\ وسهلا\ بكم {
+      margin-top: 10px;
+      color: green;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    /* العناوين الفرعية وفقرات الشرح */
+    h2 {
+      color: darkblue;
+      border-bottom: 2px solid steelblue;
+      padding-bottom: 5px;
+      margin-top: 26px;
+      font-size: 22px;
+    }
+
+    h3 {
+      color: teal;
+      margin-top: 18px;
+      font-size: 18px;
+    }
+
+    p {
+      color: dimgray;
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    ul {
+      padding-right: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: midnightblue;
+    }
+
+    /* صورة التقرير */
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 18px auto;
+      border: 1px solid silver;
+      border-radius: 6px;
+    }
+
+    /* تنسيق الجداول وتغيير خلفيتها */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      background-color: ivory;
+    }
+
+    th {
+      background-color: teal;
+      color: white;
+      padding: 10px;
+      text-align: right;
+      border: 1px solid darkslategray;
+    }
+
+    td {
+      padding: 10px;
+      text-align: right;
+      border: 1px solid lightgray;
+      color: black;
+    }
+
+    tr:nth-child(even) td {
+      background-color: khaki;
+    }
+
+    /* الروابط */
+    a {
+      color: peru;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: brown;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-box">
+    <header>
+      <h1>أساسيات استضافة الويب وأسماء النطاقات</h1>
+      <p><strong>اسم الطالب:</strong> ساره طارق البيومي المتولي شتا</p>
+      <p><strong>الرقم الجامعي:</strong> [2502036]</p>
+      <p><strong>المقرر:</strong> تطبيقات الإنترنت والمنصات الإلكترونية | <strong>التاريخ:</strong> ديسمبر 2026</p>
+    </header>
+
+    <div class="welcome-area">
+      <button type="button" onclick="showWelcome()">اضغط هنا</button>
+      <p id="اهلا وسهلا بكم"></p>
+    </div>
+
+    <main>
+      <section>
+        <h2>المقدمة</h2>
+        <p>
+          عندما يكتب المستخدم عنوان موقع في المتصفح ويظهر له الموقع بعد ثوانٍ، يكون وراء ذلك شيئان أساسيان:
+          <strong>الاستضافة (Web Hosting)</strong> و<strong>اسم النطاق (Domain Name)</strong>. الاستضافة هي المكان الذي تُخزَّن فيه ملفات الموقع، واسم النطاق هو العنوان الذي يكتبه الناس للوصول إليها.
+        </p>
+        <p>
+          يمكن تشبيه الأمر ببيت: <b>الاستضافة</b> هي قطعة الأرض والبيت نفسه، و<b>اسم النطاق</b> هو عنوان البيت الذي يعرفه الزوار. بدون الأرض لا يوجد شيء يُزار، وبدون العنوان لا يعرف أحد طريق الوصول.
+        </p>
+
+        <h3>أهداف التقرير</h3>
+        <ul>
+          <li>توضيح معنى الاستضافة وأنواعها.</li>
+          <li>شرح اسم النطاق ونظام DNS بشكل مبسط.</li>
+          <li>عرض خطوات نشر موقع بسيط على الإنترنت مع مثال.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>عرض الموضوع</h2>
+
+        <h3>أولاً: استضافة الويب</h3>
+        <p>
+          الاستضافة هي خدمة تقدمها شركات تملك خوادم (<strong>Servers</strong>) متصلة بالإنترنت على مدار الساعة. يرفع صاحب الموقع ملفاته على الخادم، فيرسلها الخادم لأي زائر يطلبها.
+        </p>
+        <p>
+          من أبرز الأمثلة خدمة <strong>GitHub Pages</strong> التي تستضيف المواقع الثابتة مباشرة من مستودع على GitHub، وهي مناسبة جدًا لمشاريع الطلاب. وعند اختيار استضافة يجب الانتباه إلى: <b>السرعة ووقت التشغيل المستمر</b>، <b>المساحة والموارد المتاحة</b>، <b>الأمان وشهادة HTTPS</b>، و<b>السعر وسهولة الدعم الفني</b>.
+        </p>
+
+        <img src="web-hosting-diagram.png" alt="مخطط يوضح العلاقة بين المتصفح ونظام DNS والخادم المستضيف للموقع">
+
+        <h3>أنواع الاستضافة</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>النوع</th>
+              <th>الوصف</th>
+              <th>مناسب لـ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>استضافة مشتركة</strong></td>
+              <td>عدة مواقع على نفس الخادم وتتقاسم موارده.</td>
+              <td>المواقع الصغيرة والمدونات.</td>
+            </tr>
+            <tr>
+              <td><strong>خادم افتراضي (VPS)</strong></td>
+              <td>جزء مخصص من خادم، مع تحكم أكبر.</td>
+              <td>المشاريع المتوسطة.</td>
+            </tr>
+            <tr>
+              <td><strong>خادم مخصص</strong></td>
+              <td>خادم كامل لموقع واحد.</td>
+              <td>المواقع كبيرة الزيارات.</td>
+            </tr>
+            <tr>
+              <td><strong>استضافة سحابية</strong></td>
+              <td>موارد موزعة على عدة خوادم وتزيد حسب الحاجة.</td>
+              <td>التطبيقات التي يتغير حجم استخدامها.</td>
+            </tr>
+            <tr>
+              <td><strong>استضافة مواقع ثابتة</strong></td>
+              <td>تقدم ملفات HTML و CSS و JavaScript فقط.</td>
+              <td>مواقع العرض والمشاريع الدراسية.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>ثانياً: أسماء النطاقات ونظام DNS</h3>
+        <p>
+          اسم النطاق هو عنوان نصي سهل الحفظ مثل <strong>example.com</strong>، بينما تتعامل الخوادم مع عناوين رقمية تسمى <strong>عناوين IP</strong>. لذلك يوجد نظام اسمه <strong>DNS</strong> يعمل كدليل هاتف للإنترنت يحوِّل الاسم إلى رقم.
+        </p>
+        <p>
+          في العنوان <strong>www.example.com</strong> يتكون الاسم من: نطاق فرعي (Subdomain) وهو www، واسم النطاق الذي يختاره صاحب الموقع وهو example، ونطاق المستوى الأعلى (TLD) وهو .com ومثله net وorg وeg.
+        </p>
+
+        <h3>خطوات فتح موقع عبر المتصفح وDNS</h3>
+        <ul>
+          <li>يكتب المستخدم العنوان في المتصفح.</li>
+          <li>يسأل المتصفح خادم DNS عن عنوان IP الخاص بالاسم.</li>
+          <li>يحصل على الرقم ويتصل بالخادم المستضيف.</li>
+          <li>يرسل الخادم ملفات الموقع، ويعرضها المتصفح.</li>
+        </ul>
+
+        <h3>أهم سجلات DNS</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>السجل</th>
+              <th>وظيفته</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A</strong></td>
+              <td>يربط الاسم بعنوان IP.</td>
+            </tr>
+            <tr>
+              <td><strong>CNAME</strong></td>
+              <td>يجعل اسمًا يشير إلى اسم آخر.</td>
+            </tr>
+            <tr>
+              <td><strong>MX</strong></td>
+              <td>يحدد خادم البريد الإلكتروني للنطاق.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>ثالثاً: نشر موقع بسيط والخاتمة</h3>
+        <p>
+          لنشر موقع ثابت، يتم أولًا تجهيز ملفات الموقع وأهمها ملف <strong>index.html</strong>، ثم رفع الملفات إلى مستودع على <strong>GitHub</strong>، وتفعيل <strong>GitHub Pages</strong> من إعدادات المستودع للحصول على رابط مجاني مثل اسم-المستخدم.github.io/اسم-المستودع، مع إمكانية شراء نطاق خاص وربطه عبر سجلات DNS.
+        </p>
+        <p>
+          <strong>الخاتمة:</strong> الاستضافة واسم النطاق هما أساس وجود أي موقع على الإنترنت. فهم الفرق بينهما، ومعرفة أنواع الاستضافة وطريقة عمل DNS، يساعد الطالب على اختيار الحل المناسب لمشروعه ونشره بنفسه.
+        </p>
+      </section>
+
+      <section>
+        <h2>المراجع</h2>
+        <ul>
+          <li>
+            مقالات MDN Web Docs (Mozilla) حول "What is a web server" و"What is a domain name" —
+            <a href="https://developer.mozilla.org">developer.mozilla.org</a>
+          </li>
+          <li>
+            مواد تعريفية عن نظام أسماء النطاقات من ICANN —
+            <a href="https://www.icann.org">icann.org</a>
+          </li>
+          <li>
+            توثيق GitHub Pages —
+            <a href="https://docs.github.com/pages">docs.github.com</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function showWelcome() {
+      document.getElementById("اهلا وسهلا بكم").textContent = "أهلا وسهلا بكم.";
+    }
+  </script>
+</body>
+</html>
